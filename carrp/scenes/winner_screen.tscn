@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dvb8nywmgp7f5"]
+
+[ext_resource type="Script" uid="uid://d2cp0mn36e6kf" path="res://scripts/winner_screen.gd" id="1_mm6lb"]
+[ext_resource type="Texture2D" uid="uid://rg3afflj7gcq" path="res://assets/Winner.png" id="2_8sj2o"]
+[ext_resource type="FontFile" uid="uid://dchu77j0120xj" path="res://assets/Minecraft.ttf" id="3_2uytq"]
+
+[node name="WinnerScreen" type="Control" unique_id=1138604586]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm6lb")
+
+[node name="Winner" type="Sprite2D" parent="." unique_id=1070416695]
+position = Vector2(576, 324.5)
+scale = Vector2(0.68540674, 0.6854411)
+texture = ExtResource("2_8sj2o")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1579893713]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.88235295, 0, 0, 0)
+
+[node name="Label" type="Label" parent="." unique_id=598085757]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -103.0
+offset_right = 146.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_2uytq")
+theme_override_font_sizes/font_size = 50
+text = "Vencedor "
+
+[node name="Button" type="Button" parent="." unique_id=1736591999]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -71.5
+offset_top = -354.0
+offset_right = 71.5
+offset_bottom = -323.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_2uytq")
+text = "Jogar Novamente"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

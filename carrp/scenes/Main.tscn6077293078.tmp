@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c7mgcwvfj68sf"]
+
+[ext_resource type="Script" uid="uid://boh8xgq2i3ept" path="res://scripts/player.gd" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://ccm1qv4j2qceh" path="res://scripts/spawner.gd" id="2_0bbpv"]
+[ext_resource type="Texture2D" uid="uid://je8hsc5e1d4g" path="res://assets/TaxiLarge_seq_00009.png" id="2_nxtc6"]
+[ext_resource type="Script" uid="uid://bbm88otovuf25" path="res://scripts/obstacle.gd" id="2_rvslj"]
+[ext_resource type="PackedScene" uid="uid://cu5mgk7fnhyn2" path="res://scenes/Obstacle.tscn" id="3_c01mt"]
+[ext_resource type="Script" uid="uid://dprqu1qg4vqeg" path="res://scripts/game_manager.gd" id="3_rarhs"]
+[ext_resource type="Script" uid="uid://dxd1f1u6he0hc" path="res://scripts/hud.gd" id="4_vcsgt"]
+[ext_resource type="Texture2D" uid="uid://dxuc52fiwn6o7" path="res://assets/target_00005.png" id="8_jlsqs"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jlsqs"]
+radius = 17.0
+height = 86.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q8u5g"]
+radius = 18.0
+
+[node name="Main" type="Node2D" unique_id=1141953760]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1905856055]
+position = Vector2(100, 300)
+script = ExtResource("1_elqb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1932943498]
+position = Vector2(70, -5)
+scale = Vector2(0.38671875, 0.4140625)
+texture = ExtResource("2_nxtc6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=677471315]
+position = Vector2(70, 5)
+shape = SubResource("CapsuleShape2D_jlsqs")
+
+[node name="Spawner" type="Node2D" parent="." unique_id=1345166693]
+script = ExtResource("2_0bbpv")
+obstacle_scene = ExtResource("3_c01mt")
+
+[node name="GameManager" type="Node" parent="." unique_id=1365142194]
+script = ExtResource("3_rarhs")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=648801036]
+script = ExtResource("4_vcsgt")
+
+[node name="Label" type="Label" parent="HUD" unique_id=1134429399]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Obstacle" type="Area2D" parent="." unique_id=1518232779]
+position = Vector2(216, 213)
+script = ExtResource("2_rvslj")
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstacle" unique_id=1925909176]
+position = Vector2(1.4305115e-06, -2.9999943)
+scale = Vector2(0.55078125, 0.5273437)
+texture = ExtResource("8_jlsqs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle" unique_id=1689060764]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_q8u5g")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1952114874]
+position = Vector2(400, 300)
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1359094720]
+
+[connection signal="body_entered" from="Obstacle" to="Obstacle" method="_on_body_entered"]
